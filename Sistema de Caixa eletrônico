@@ -1,0 +1,62 @@
+#include <iostream>
+#include <string>
+#include <limits> 
+using namespace std;
+
+int main(){
+   float saldo = 0.0;
+   float valor;
+   string escolha, repetir;
+
+   do {
+      cout << "\t|--------------------------|\t";
+      cout << "\t|Saque -- Deposito -- Saldo|\t";
+      cout << "\t|--------------------------|\t";
+      cout << "\n\n"; 
+      cout << "Digite sua operacao: \n";
+
+      getline(cin, escolha);
+
+      if(escolha == "saldo" || escolha == "Saldo" || escolha == "SALDO"){
+          cout << "Seu saldo é de: " << saldo << " Reais\n";
+      }
+      else if(escolha == "saque" || escolha == "Saque" || escolha == "SAQUE"){
+          cout << "Digite o valor que deseja sacar: ";
+          cin >> valor;
+          
+          
+          cin.ignore(numeric_limits<streamsize>::max(), '\n');
+
+          if(saldo <= 0 || valor > saldo){
+              cout << "Saldo insuficiente!!!!\n";
+          } else {
+              saldo -= valor;
+              cout << "Saque Realizado!!!!!\n";
+          }
+      }
+      else if(escolha == "deposito" || escolha == "Deposito" || escolha == "DEPOSITO"){
+          cout << "Digite o valor que voce deseja depositar: ";
+          cin >> valor;
+
+        
+          cin.ignore(numeric_limits<streamsize>::max(), '\n');
+
+          if(valor <= 0){
+              cout << "Valor invalido\n";
+          } else {
+              saldo += valor;
+              cout << "Deposito realizado!!!!!\n";
+          }
+      } else {
+          cout << "Operacao invalida.\n";
+      }
+
+      cout << "Deseja realizar outra operacao? ";
+      getline(cin, repetir); 
+    
+   
+   }while(repetir == "sim" || repetir == "Sim");
+   
+   cout<<"Muito obrigado";
+   return 0;
+}   
